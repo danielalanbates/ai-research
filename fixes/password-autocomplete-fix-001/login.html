@@ -1,0 +1,49 @@
+<!--
+Fix for Issue #90: Autocomplete Enabled on Password Field
+Task: password-autocomplete-fix-001
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Login</title>
+</head>
+<body>
+  <!--
+    Security fix:
+    - autocomplete="new-password" on registration/password-change forms
+    - autocomplete="current-password" on login forms (allows password
+      managers but prevents the browser from caching the value in a
+      generic autocomplete suggestion list).
+    - autocomplete="off" on the surrounding <form> for sensitive flows
+    - spellcheck="false" and autocapitalize="off" to prevent IME/spell
+      services from leaking the value.
+    - Cache-Control headers should also be set server-side
+      (Cache-Control: no-store) so browsers do not persist the field.
+  -->
+  <form action="/login" method="post" autocomplete="off">
+    <label for="username">Username</label>
+    <input
+      id="username"
+      name="username"
+      type="text"
+      autocomplete="username"
+      required
+    >
+
+    <label for="password">Password</label>
+    <input
+      id="password"
+      name="password"
+      type="password"
+      autocomplete="current-password"
+      autocorrect="off"
+      autocapitalize="off"
+      spellcheck="false"
+      required
+    >
+
+    <button type="submit">Sign in</button>
+  </form>
+</body>
+</html>
